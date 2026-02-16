@@ -1,0 +1,13 @@
+# Global Batch Logistics Optimizer — Configuration
+# -------------------------------------------------
+
+# Factory definitions (supports multiple factories)
+factories:
+  - factory_id: FACTORY_SZ          # Shenzhen, China
+    manufacturing_lead_time: 14     # days to build a batch
+    max_batch_size: 100             # max units per manufacturing run
+
+# Global parameters
+safety_margin: 5                    # buffer days (customs, hardware failures)
+max_batch_window: 10                # max LAMSD spread in a greedy batch (days)
+alpha: 0.7                          # ILP weight: 0 = maximise slack, 1 = minimise batches
